@@ -6,12 +6,14 @@ namespace MythicalCreatures;
 
 class Human
 {
+    private string $name;
     private int $encounterCounter = 0;
     private bool $knockedOut = false;
 
-    public function __construct(
-        private string $name = 'Jane'
-    ) {}
+    public function __construct(string $name = 'Jane')
+    {
+        $this->name = $name;
+    }
 
     public function getName(): string
     {

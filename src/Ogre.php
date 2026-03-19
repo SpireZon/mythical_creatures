@@ -4,13 +4,17 @@ declare(strict_types=1);
 
 namespace MythicalCreatures;
 
-class Ogre{
+class Ogre
+{
+    private string $name;
+    private string $home;
     private int $swings = 0;
 
-    public function __construct(
-        private string $name,
-        private string $home = 'Swamp'
-    ) {}
+    public function __construct(string $name, string $home = 'Swamp')
+    {
+        $this->name = $name;
+        $this->home = $home;
+    }
 
     public function getName(): string
     {
@@ -30,6 +34,7 @@ class Ogre{
     public function encounter(Human $human): void
     {
         $human->incrementEncounters();
+        
         if ($human->noticesOgre()) {
             $this->swingAt($human);
         }
@@ -38,6 +43,7 @@ class Ogre{
     public function swingAt(Human $human): void
     {
         $this->swings++;
+        
         if ($this->swings % 2 === 0) {
             $human->setKnockedOut(true);
         }

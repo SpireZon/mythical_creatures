@@ -4,13 +4,19 @@ declare(strict_types=1);
 
 namespace MythicalCreatures;
 
-class Stark{
-    public function __construct(
-        private string $name,
-        private string $location = 'Winterfell',
-        private bool $safe = false,
-        private string $houseWords = 'Winter is Coming'
-    ) {}
+class Stark
+{
+    private string $name;
+    private string $location;
+    private bool $safe;
+    private string $houseWords;
+
+    public function __construct(string $name, string $location = 'Winterfell', bool $safe = false, string $houseWords = 'Winter is Coming') {
+        $this->name = $name;
+        $this->location = $location;
+        $this->safe = $safe;
+        $this->houseWords = $houseWords;
+    }
 
     public function getName(): string
     {
